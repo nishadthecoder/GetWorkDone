@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Domain layer.
+    Rules: no dependencies on other projects, no EF Core, no ASP.NET Core,
+    no I/O. Pure business model + domain events + shared kernel primitives.
+  -->
+
+  <PropertyGroup>
+    <RootNamespace>GetWorkDone.Domain</RootNamespace>
+    <AssemblyName>GetWorkDone.Domain</AssemblyName>
+  </PropertyGroup>
+
+</Project>

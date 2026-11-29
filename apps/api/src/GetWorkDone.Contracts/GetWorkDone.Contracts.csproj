@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Contracts layer.
+    Cross-module contract interfaces and DTOs shared between modules.
+    Rules: no dependencies on other projects. No EF Core, no ASP.NET Core.
+  -->
+
+  <PropertyGroup>
+    <RootNamespace>GetWorkDone.Contracts</RootNamespace>
+    <AssemblyName>GetWorkDone.Contracts</AssemblyName>
+  </PropertyGroup>
+
+</Project>

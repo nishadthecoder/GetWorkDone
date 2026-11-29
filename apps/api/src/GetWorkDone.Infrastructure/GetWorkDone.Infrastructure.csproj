@@ -1,0 +1,39 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Infrastructure layer.
+    EF Core DbContexts, repositories, external service clients, outbox,
+    caching, background jobs.
+    Rules: may reference Application, Domain and Contracts. Must NOT be
+    referenced by Application or Domain.
+  -->
+
+  <PropertyGroup>
+    <RootNamespace>GetWorkDone.Infrastructure</RootNamespace>
+    <AssemblyName>GetWorkDone.Infrastructure</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GetWorkDone.Application\GetWorkDone.Application.csproj" />
+    <ProjectReference Include="..\GetWorkDone.Domain\GetWorkDone.Domain.csproj" />
+    <ProjectReference Include="..\GetWorkDone.Contracts\GetWorkDone.Contracts.csproj" />
+  </ItemGroup>
+
+  <!--
+    Adapters in this layer read the HTTP principal (ICurrentUser) and register
+    middleware-adjacent services, so the ASP.NET Core shared framework is
+    required. This does NOT make Application or Domain depend on ASP.NET Core.
+  -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL.NetTopologySuite" />
+    <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" />
+  </ItemGroup>
+
+</Project>

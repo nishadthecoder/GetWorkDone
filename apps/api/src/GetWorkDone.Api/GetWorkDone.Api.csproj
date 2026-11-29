@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    API host.
+    Thin endpoints: bind -> validate -> call one use case -> map result.
+    No business logic here.
+  -->
+
+  <PropertyGroup>
+    <RootNamespace>GetWorkDone.Api</RootNamespace>
+    <AssemblyName>GetWorkDone.Api</AssemblyName>
+    <UserSecretsId>getworkdone-api</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GetWorkDone.Application\GetWorkDone.Application.csproj" />
+    <ProjectReference Include="..\GetWorkDone.Infrastructure\GetWorkDone.Infrastructure.csproj" />
+    <ProjectReference Include="..\GetWorkDone.Contracts\GetWorkDone.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Serilog.AspNetCore" />
+    <PackageReference Include="Serilog.Sinks.Console" />
+    <PackageReference Include="Serilog.Settings.Configuration" />
+    <PackageReference Include="AspNetCore.HealthChecks.NpgSql" />
+    <PackageReference Include="AspNetCore.HealthChecks.Redis" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="GetWorkDone.UnitTests" />
+    <InternalsVisibleTo Include="GetWorkDone.IntegrationTests" />
+  </ItemGroup>
+
+</Project>

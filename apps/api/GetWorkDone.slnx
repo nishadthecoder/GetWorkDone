@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GetWorkDone.Api/GetWorkDone.Api.csproj" />
+    <Project Path="src/GetWorkDone.Application/GetWorkDone.Application.csproj" />
+    <Project Path="src/GetWorkDone.Contracts/GetWorkDone.Contracts.csproj" />
+    <Project Path="src/GetWorkDone.Domain/GetWorkDone.Domain.csproj" />
+    <Project Path="src/GetWorkDone.Infrastructure/GetWorkDone.Infrastructure.csproj" />
+  </Folder>
+  <Project Path="../../tests/GetWorkDone.IntegrationTests/GetWorkDone.IntegrationTests.csproj" />
+  <Project Path="../../tests/GetWorkDone.UnitTests/GetWorkDone.UnitTests.csproj" />
+</Solution>

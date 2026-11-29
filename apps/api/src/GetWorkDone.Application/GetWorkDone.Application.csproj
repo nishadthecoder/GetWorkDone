@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Application layer.
+    Use cases, orchestration, validation, module contract implementations.
+    Rules: may reference Domain and Contracts. Must NOT reference EF Core,
+    ASP.NET Core, or Infrastructure. Persistence is reached through
+    abstractions declared here and implemented in Infrastructure.
+  -->
+
+  <PropertyGroup>
+    <RootNamespace>GetWorkDone.Application</RootNamespace>
+    <AssemblyName>GetWorkDone.Application</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GetWorkDone.Domain\GetWorkDone.Domain.csproj" />
+    <ProjectReference Include="..\GetWorkDone.Contracts\GetWorkDone.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

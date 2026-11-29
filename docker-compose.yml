@@ -1,0 +1,66 @@
+# =============================================================================
+# Get Work Done — local development infrastructure.
+# Application processes (API, web) run on the host during development.
+#   docker compose up -d
+# =============================================================================
+
+name: getworkdone
+
+services:
+  postgres:
+    image: postgis/postgis:17-3.5
+    container_name: gwd-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-getworkdone}
+      POSTGRES_USER: ${POSTGRES_USER:-gwd}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-localdevonly}
+      # Deterministic collation for reproducible ordering in tests.
+      POSTGRES_INITDB_ARGS: "--locale=C --encoding=UTF8"
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./infrastructure/docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-gwd} -d ${POSTGRES_DB:-getworkdone}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+    command:
+      - "postgres"
+      # Log slow queries so we notice N+1 problems early.
+      - "-c"
+      - "log_min_duration_statement=500"
+      - "-c"
+      - "max_connections=100"
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: gwd-redis
+    restart: unless-stopped
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+    command:
+      - "redis-server"
+      - "--appendonly"
+      - "yes"
+      - "--maxmemory"
+      - "256mb"
+      - "--maxmemory-policy"
+      - "allkeys-lru"
+
+volumes:
+  postgres-data:
+    name: gwd-postgres-data
+  redis-data:
+    name: gwd-redis-data
